@@ -15,33 +15,44 @@ Then open <http://localhost:8000>.
 ## Adding a Photograph
 
 1. Export a web-sized JPEG (sRGB, ~1200–2400px on the long edge) into `photos/`.
-2. Run the zero-dependency sync script to add new photos to `data/photos.json` (sorted newest-first by EXIF date) and turn embedded GPS tags into place names:
+2. Run the zero-dependency sync script to add new photos to `data/photos.json` (ordered newest-first by EXIF date) and turn embedded GPS tags into place names:
    ```sh
    python3 scripts/update_photos.py
    ```
    *(Pass `--no-geocode` to skip network lookups, or `--refresh-locations` to re-query place names.)*
-3. Edit `data/photos.json` whenever you want to add or customize `title`, `desc`, `location`, `tags`, or optional `"silver"` / `"gold"` stars:
+3. Edit `data/photos.json` whenever you want to add or customize `title`, `desc`, `location`, `tags`, or optional `"silver"` / `"gold"` stars (the gallery sorts highest-rated first by default):
    ```json
    [
      "DSCF4926.jpeg",
-     { "file": "EDIT-3876-CINESTILL-800T.jpeg", "title": "Shinjuku Rain", "tags": ["Street", "Night"], "star": "gold" }
+     { "file": "DSCF4905.jpeg", "title": "Night Bridge", "tags": ["Night", "UCC"], "star": "gold" }
    ]
    ```
 4. Camera, lens, focal length, aperture, shutter speed, ISO, and capture date/time are read automatically in the browser from each JPEG's EXIF header (`js/exif.js`).
 
 ## Adding a Journal Post
 
-1. Scaffold a new Markdown post in `posts/` and sync the journal index & RSS feed:
+1. Scaffold a new Markdown post in `posts/` and immediately sync `data/posts.json` and `feed.xml`:
    ```sh
-   python3 scripts/update_posts.py --new "Winter Coast"
+   python3 scripts/update_posts.py --new "Post Title"
    ```
-   *(Optional flags: `--date YYYY-MM-DD`, `--summary "..."`, `--slug custom-slug`.)*
-2. Edit the generated `posts/<slug>.md` file. You can optionally add or update `summary:` in the YAML frontmatter and reference photos directly from `photos/`.
-3. Run the sync script whenever you edit frontmatter or add/remove `posts/*.md` files manually to update `data/posts.json` and regenerate `feed.xml`:
+   *(Shorthand `-n`; optional flags: `--date YYYY-MM-DD`, `--summary "..."`, `--slug custom-slug`.)*
+2. Edit the generated `posts/<slug>.md` file. Posts use YAML frontmatter:
+   ```md
+   ---
+   title: Post Title
+   date: 2026-11-29
+   ---
+
+   Your opening paragraph is used as the post summary unless `summary:` is set in frontmatter.
+
+   ![Optional caption](photos/DSCF4926.jpeg)
+   ```
+   *(Standalone images on their own line automatically render as lazy-loaded `<figure>` blocks with `<figcaption>` from the image title or alt text.)*
+3. Sync any frontmatter edits or manually added/removed `posts/*.md` files:
    ```sh
    python3 scripts/update_posts.py
    ```
-   *(Pass `--site-url https://yourdomain.com/` once to replace `https://example.com/` in `feed.xml`; subsequent runs preserve your domain.)*
+   *(Pass `--refresh-summaries` to regenerate summaries from the first prose paragraph when `summary:` is omitted in frontmatter, or `--site-url https://yourdomain.com/` once to replace `https://example.com/` in `feed.xml`—subsequent runs preserve your domain.)*
 
 ## Third-Party Libraries
 
