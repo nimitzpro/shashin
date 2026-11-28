@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>しゃしん - shashin</title>
+  <meta name="description"
+    content="Selected photographs and journal entries, built with plain HTML, CSS, and standard browser APIs.">
+  <link rel="alternate" type="application/rss+xml" title="しゃしん | shashin — RSS" href="feed.xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="site-brand" href="index.html">しゃしん | shashin</a>
+      <nav aria-label="Primary">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page">Portfolio</a></li>
+          <li><a href="blog.html">Journal</a></li>
+          <li><a href="feed.xml">RSS</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <section class="intro">
+      <h1>Selected Photographs</h1>
+      <p class="intro-copy">My adventure into photography.</p>
+    </section>
+    <search aria-label="Filter photographs" class="gallery-controls">
+      <div id="filter-bar" class="filter-bar" role="group" aria-label="Tags"></div>
+      <div class="gallery-tools">
+        <div class="sort-control">
+          <label for="rating-select" class="sort-label">Rating</label>
+          <select id="rating-select" name="star" class="sort-select">
+            <option value="all" selected>Any</option>
+            <option value="gold">Gold ★</option>
+            <option value="silver">Silver ★</option>
+            <option value="starred">Gold &amp; Silver ★</option>
+          </select>
+        </div>
+        <div class="sort-control">
+          <label for="sort-select" class="sort-label">Order</label>
+          <select id="sort-select" name="sort" class="sort-select">
+            <option value="rating-desc" selected>Highest rated</option>
+            <option value="date-desc">Newest first</option>
+            <option value="date-asc">Oldest first</option>
+            <option value="title-asc">Title (A–Z)</option>
+            <option value="title-desc">Title (Z–A)</option>
+          </select>
+        </div>
+        <p id="gallery-status" class="gallery-status" aria-live="polite"></p>
+      </div>
+    </search>
+    <section aria-label="Photograph gallery">
+      <ul id="gallery" class="gallery"></ul>
+    </section>
+  </main>
+  <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
+    <div class="lightbox-shell">
+      <div class="lightbox-toolbar">
+        <span class="lightbox-counter" data-counter></span>
+        <div class="lightbox-actions">
+          <div class="lightbox-view-controls">
+            <button type="button" class="lightbox-btn" data-zoom-out aria-label="Zoom out">−</button>
+            <button type="button" class="lightbox-btn lightbox-zoom-readout" data-zoom-reset aria-label="Reset zoom to 100%">100%</button>
+            <button type="button" class="lightbox-btn" data-zoom-in aria-label="Zoom in">+</button>
+            <button type="button" class="lightbox-btn" data-info-toggle aria-pressed="true" aria-label="Toggle photo details">Info</button>
+          </div>
+          <button type="button" class="lightbox-btn" data-prev aria-label="Previous photograph">Prev</button>
+          <button type="button" class="lightbox-btn" data-next aria-label="Next photograph">Next</button>
+          <button type="button" class="lightbox-btn lightbox-close" data-close aria-label="Close lightbox">Close</button>
+        </div>
+      </div>
+      <figure class="lightbox-figure">
+        <div class="lightbox-media" data-media>
+          <img src="" alt="" decoding="async" draggable="false" data-img>
+        </div>
+        <figcaption class="lightbox-details">
+          <div class="lightbox-title-row">
+            <h2 id="lightbox-title" class="lightbox-title" data-title></h2>
+            <span class="lightbox-rating" data-rating hidden></span>
+          </div>
+          <div class="lightbox-meta" data-meta hidden>
+            <p class="lightbox-location" data-location hidden>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              <span data-location-text></span>
+            </p>
+            <p class="lightbox-captured" data-captured hidden>
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+              <time data-captured-time></time>
+            </p>
+          </div>
+          <div class="lightbox-tags" data-tags hidden></div>
+          <p class="lightbox-caption" data-desc hidden></p>
+          <dl class="exif-list" data-exif></dl>
+        </figcaption>
+      </figure>
+    </div>
+  </dialog>
+  <button type="button" class="back-to-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5" />
+      <path d="m5 12 7-7 7 7" />
+    </svg>
+  </button>
+  <script type="module" src="js/gallery.js"></script>
+</body>
+
+</html>

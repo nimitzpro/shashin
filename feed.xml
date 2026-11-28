@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>しゃしん | shashin — Journal</title>
+    <link>https://example.com/</link>
+    <atom:link href="https://example.com/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Photography journal and updates.</description>
+    <language>en-us</language>
+    <lastBuildDate>Sun, 29 Nov 2026 08:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Releasing shashin</title>
+      <link>https://example.com/blog.html?post=releasing-shashin</link>
+      <guid isPermaLink="true">https://example.com/blog.html?post=releasing-shashin</guid>
+      <pubDate>Sun, 29 Nov 2026 08:00:00 GMT</pubDate>
+      <description>Welcome to my portfolio. Currently images are available as-is for download but I plan to make the full resolution photos available for download at some point.</description>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,7 @@
+# macOS Finder metadata
+.DS_Store
+._*
+
+# Python bytecode from scripts/
+__pycache__/
+*.py[cod]
