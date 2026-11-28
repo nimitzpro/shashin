@@ -6,6 +6,7 @@ const MAX_ZOOM = 4;
 const CLICK_ZOOM_SCALE = 2.5;
 const ZOOM_STEPS = [1, 1.5, 2, 3, 4];
 const DRAG_THRESHOLD_PX = 5;
+const SWIPE_THRESHOLD_PX = 56;
 const KEYBOARD_PAN_STEP_PX = 80;
 
 function createExifNodes(exif) {
@@ -307,15 +308,17 @@ export function createLightbox(dialogEl) {
       return;
     }
 
-    if (dragState && dragState.pointerId === event.pointerId && scale > MIN_ZOOM) {
+    if (dragState && dragState.pointerId === event.pointerId) {
       const dx = event.clientX - dragState.startX;
       const dy = event.clientY - dragState.startY;
       if (!dragState.moved && Math.hypot(dx, dy) > DRAG_THRESHOLD_PX) {
         dragState.moved = true;
-        ui.mediaEl.setAttribute('data-dragging', '');
+        if (scale > MIN_ZOOM) {
+          ui.mediaEl.setAttribute('data-dragging', '');
+        }
       }
 
-      if (dragState.moved) {
+      if (dragState.moved && scale > MIN_ZOOM) {
         const clamped = clampOffsets(scale, dragState.startTx + dx, dragState.startTy + dy);
         tx = clamped.tx;
         ty = clamped.ty;
@@ -337,7 +340,18 @@ export function createLightbox(dialogEl) {
     }
 
     if (!isCancel && dragState && dragState.pointerId === event.pointerId) {
-      if (!dragState.moved && !suppressNextClick) {
+      const dx = event.clientX - dragState.startX;
+      const dy = event.clientY - dragState.startY;
+      const isHorizontalSwipe =
+        scale === MIN_ZOOM &&
+        event.pointerType === 'touch' &&
+        currentPhotos.length > 1 &&
+        Math.abs(dx) >= SWIPE_THRESHOLD_PX &&
+        Math.abs(dx) > Math.abs(dy) * 1.5;
+
+      if (isHorizontalSwipe && !suppressNextClick) {
+        showIndex(currentIndex + (dx < 0 ? 1 : -1));
+      } else if (!dragState.moved && !suppressNextClick) {
         if (scale > MIN_ZOOM) {
           resetZoom({ animate: true });
         } else {

@@ -86,6 +86,11 @@
     --space-md: 1.5rem;
     --space-lg: 2.5rem;
     --space-xl: 4rem;
+    --target-size: 24px;
+
+    @media (pointer: coarse) {
+      --target-size: 44px;
+    }
 
     color-scheme: light dark;
     accent-color: var(--color-accent);
@@ -144,12 +149,17 @@
 }
 
 @layer base {
+  html {
+    scroll-padding-bottom: calc(4.25rem + env(safe-area-inset-bottom, 0px));
+  }
+
   body {
     background-color: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-sans);
     font-size: 1rem;
     line-height: 1.65;
+    overflow-wrap: break-word;
     min-block-size: 100dvh;
     display: grid;
     grid-template-rows: auto 1fr;
@@ -163,6 +173,10 @@
     &:hover {
       text-decoration-thickness: 2px;
     }
+  }
+
+  :where(a, code) {
+    overflow-wrap: anywhere;
   }
 
   :focus-visible {
@@ -180,12 +194,23 @@
     letter-spacing: -0.015em;
   }
 
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
   h1 {
-    font-size: clamp(1.85rem, 3vw, 2.5rem);
+    font-size: clamp(1.75rem, 1.35rem + 1.8vw, 2.5rem);
   }
 
   h2 {
-    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+    font-size: clamp(1.3rem, 1.05rem + 1.1vw, 1.75rem);
   }
 
   h3 {
@@ -219,29 +244,43 @@
 }
 
 @layer components {
+  :where(nav a, .filter-btn, .lightbox-btn, .sort-select, .post-back) {
+    min-block-size: var(--target-size);
+    min-inline-size: var(--target-size);
+  }
+
+  :where(nav a, .filter-btn, .lightbox-btn, .post-back) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .container {
-    inline-size: min(100% - 2rem, 72rem);
+    inline-size: min(100%, 74rem);
     margin-inline: auto;
-    padding-block: var(--space-lg) calc(var(--space-xl) + 2rem);
+    padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
+    padding-block: clamp(1.25rem, 3vw, var(--space-lg)) calc(var(--space-xl) + 2rem);
   }
 
   .prose-container {
-    inline-size: min(100% - 2rem, 46rem);
+    inline-size: min(100%, 48rem);
   }
 
   .site-header {
     border-block-end: 1px solid var(--color-border);
+    padding-block-start: env(safe-area-inset-top, 0px);
   }
 
   .site-header-inner {
-    inline-size: min(100% - 2rem, 72rem);
+    inline-size: min(100%, 74rem);
     margin-inline: auto;
-    padding-block: 1.15rem;
+    padding-inline: max(1rem, env(safe-area-inset-left, 0px)) max(1rem, env(safe-area-inset-right, 0px));
+    padding-block: clamp(0.75rem, 2vw, 1.15rem);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-sm);
+    gap: 0.5rem var(--space-sm);
   }
 
   .site-brand {
@@ -371,9 +410,51 @@
   .gallery {
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-    gap: 2rem 1.5rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+    gap: clamp(1rem, 2.5vw, 2rem) 1.5rem;
     align-items: start;
+  }
+
+  @media (max-width: 40rem) {
+    .filter-bar {
+      inline-size: 100%;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      padding-block: 0.15rem;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      & .filter-btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+    }
+
+    .gallery-tools {
+      inline-size: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .sort-control {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.25rem;
+    }
+
+    .sort-select {
+      inline-size: 100%;
+      min-inline-size: 0;
+    }
+
+    .gallery-status {
+      grid-column: 1 / -1;
+    }
   }
 
   .photo-card {
@@ -409,6 +490,12 @@
 
     &:is(:hover, :focus-visible) .photo-card-meta {
       opacity: 1;
+    }
+
+    @media (hover: none) {
+      & .photo-card-meta {
+        opacity: 1;
+      }
     }
   }
 
@@ -472,8 +559,8 @@
     border-radius: var(--radius-md);
     background-color: var(--color-bg);
     color: var(--color-text);
-    inline-size: min(96vw, 112rem);
-    max-inline-size: 96vw;
+    inline-size: min(96dvw, 112rem);
+    max-inline-size: 96dvw;
     max-block-size: 96dvh;
     opacity: 0;
     transition-property: opacity, transform, display, overlay;
@@ -529,6 +616,7 @@
   }
 
   .lightbox-shell {
+    container: lightbox / inline-size;
     display: grid;
     grid-template-rows: auto 1fr;
     gap: var(--space-sm);
@@ -537,12 +625,14 @@
 
   .lightbox-toolbar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-sm);
+    gap: 0.5rem var(--space-sm);
   }
 
   .lightbox-counter {
+    min-inline-size: 0;
     font-size: 0.875rem;
     color: var(--color-muted);
     font-variant-numeric: tabular-nums;
@@ -598,7 +688,7 @@
     gap: var(--space-md);
     align-items: start;
 
-    @media (min-width: 56rem) {
+    @container lightbox (inline-size >= 52rem) {
       grid-template-columns: minmax(0, 1fr) 17rem;
       align-items: center;
     }
@@ -652,6 +742,46 @@
 
     &[data-interacting] img {
       transition: none;
+    }
+  }
+
+  @media (max-width: 40rem) {
+    dialog.lightbox {
+      inline-size: 100dvw;
+      max-inline-size: 100dvw;
+      block-size: 100dvh;
+      max-block-size: 100dvh;
+      border: 0;
+      border-radius: 0;
+    }
+
+    .lightbox-shell {
+      padding:
+        max(0.75rem, env(safe-area-inset-top, 0px))
+        max(0.75rem, env(safe-area-inset-right, 0px))
+        max(1rem, env(safe-area-inset-bottom, 0px))
+        max(0.75rem, env(safe-area-inset-left, 0px));
+    }
+
+    .lightbox-actions {
+      inline-size: 100%;
+      justify-content: space-between;
+    }
+
+    .lightbox-view-controls {
+      margin-inline-end: 0;
+    }
+
+    .lightbox-btn {
+      padding-inline: 0.6rem;
+    }
+
+    .lightbox-media img {
+      max-block-size: 62dvh;
+    }
+
+    .lightbox-shell[data-info-hidden] .lightbox-media img {
+      max-block-size: 78dvh;
     }
   }
 
@@ -762,7 +892,6 @@
   }
 
   .post-back {
-    display: inline-block;
     margin-block-end: var(--space-md);
     font-size: 0.9rem;
     text-decoration: none;
