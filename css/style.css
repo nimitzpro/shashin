@@ -410,12 +410,23 @@
   .gallery {
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
     gap: clamp(1rem, 2.5vw, 2rem) 1.5rem;
     align-items: start;
   }
 
+  @media (max-width: 48rem) {
+    .gallery {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+  }
+
   @media (max-width: 40rem) {
+    .nav-list {
+      gap: 0.25rem 1rem;
+    }
+
     .filter-bar {
       inline-size: 100%;
       flex-wrap: nowrap;
@@ -437,23 +448,20 @@
     .gallery-tools {
       inline-size: 100%;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.65rem;
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
     }
 
     .sort-control {
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0.25rem;
+      display: grid;
+      grid-template-columns: 4rem minmax(0, 1fr);
+      align-items: center;
+      gap: 0.5rem;
     }
 
     .sort-select {
       inline-size: 100%;
       min-inline-size: 0;
-    }
-
-    .gallery-status {
-      grid-column: 1 / -1;
     }
   }
 
