@@ -6,7 +6,8 @@ const MAX_ZOOM = 4;
 const CLICK_ZOOM_SCALE = 2.5;
 const ZOOM_STEPS = [1, 1.5, 2, 3, 4];
 const DRAG_THRESHOLD_PX = 5;
-const SWIPE_THRESHOLD_PX = 56;
+const SWIPE_THRESHOLD_PX = 50;
+const DISMISS_SWIPE_PX = 72;
 const KEYBOARD_PAN_STEP_PX = 80;
 
 function createExifNodes(exif) {
@@ -70,6 +71,7 @@ export function createLightbox(dialogEl) {
   const activePointers = new Map();
   let dragState = null;
   let pinchState = null;
+  let pullState = null;
   let suppressNextClick = false;
   let infoHidden = false;
 
@@ -123,6 +125,16 @@ export function createLightbox(dialogEl) {
     tx = clamped.tx;
     ty = clamped.ty;
     applyTransform({ animate });
+  }
+
+  function resetPull({ animate = false } = {}) {
+    pullState = null;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    ui.shellEl.style.transition = animate && !reducedMotion
+      ? 'transform 0.2s ease-out, opacity 0.2s ease-out'
+      : '';
+    ui.shellEl.style.transform = '';
+    ui.shellEl.style.opacity = '';
   }
 
   function resetZoom({ animate = false } = {}) {
@@ -195,6 +207,7 @@ export function createLightbox(dialogEl) {
     const photo = currentPhotos[currentIndex];
 
     resetZoom({ animate: false });
+    resetPull({ animate: false });
 
     ui.imgEl.src = photo.src;
     ui.imgEl.alt = photo.alt;
@@ -374,6 +387,67 @@ export function createLightbox(dialogEl) {
   ui.mediaEl.addEventListener('pointercancel', (event) => handlePointerFinish(event, true));
 
   ui.mediaEl.addEventListener(
+    'touchstart',
+    (event) => {
+      if (event.touches.length !== 1 || scale > MIN_ZOOM || dialogEl.scrollTop > 2) {
+        pullState = null;
+        return;
+      }
+      const touch = event.touches[0];
+      pullState = { startX: touch.clientX, startY: touch.clientY, dy: 0, active: false };
+    },
+    { passive: true },
+  );
+
+  ui.mediaEl.addEventListener(
+    'touchmove',
+    (event) => {
+      if (!pullState || event.touches.length !== 1 || scale > MIN_ZOOM) return;
+      const touch = event.touches[0];
+      const dx = touch.clientX - pullState.startX;
+      const dy = touch.clientY - pullState.startY;
+
+      if (!pullState.active) {
+        if (Math.abs(dx) > 10 || dy < -6 || dialogEl.scrollTop > 2) {
+          pullState = null;
+          return;
+        }
+        if (dy > 10 && dy > Math.abs(dx) * 1.4) {
+          pullState.active = true;
+          dragState = null;
+          suppressNextClick = true;
+          ui.shellEl.style.transition = 'none';
+        }
+      }
+
+      if (pullState.active) {
+        event.preventDefault();
+        pullState.dy = Math.max(0, dy);
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        ui.shellEl.style.transform = reducedMotion ? '' : `translate3d(0, ${pullState.dy}px, 0)`;
+        ui.shellEl.style.opacity = String(Math.max(0.35, 1 - pullState.dy / 320));
+      }
+    },
+    { passive: false },
+  );
+
+  function finishPull() {
+    if (!pullState) return;
+    const shouldClose = pullState.active && pullState.dy >= DISMISS_SWIPE_PX;
+    if (shouldClose) {
+      resetPull({ animate: false });
+      close();
+    } else if (pullState.active) {
+      resetPull({ animate: true });
+    } else {
+      pullState = null;
+    }
+  }
+
+  ui.mediaEl.addEventListener('touchend', finishPull, { passive: true });
+  ui.mediaEl.addEventListener('touchcancel', () => resetPull({ animate: true }), { passive: true });
+
+  ui.mediaEl.addEventListener(
     'wheel',
     (event) => {
       const canScrollDialog = dialogEl.scrollHeight > dialogEl.clientHeight + 2;
@@ -445,6 +519,7 @@ export function createLightbox(dialogEl) {
   dialogEl.addEventListener('close', () => {
     exifAbortController?.abort();
     resetZoom({ animate: false });
+    resetPull({ animate: false });
   });
 
   applyTransform({ animate: false });
