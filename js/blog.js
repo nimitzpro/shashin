@@ -27,7 +27,7 @@ function renderIndex(posts) {
 }
 
 async function renderPost(post) {
-  document.title = `${post.title} — しゃしん - shashin`;
+  document.title = `${post.title} — しゃしん by alex`;
   const markdown = await fetchData(post.file, 'text');
 
   const articleHeader = el(

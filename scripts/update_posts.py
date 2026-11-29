@@ -29,7 +29,7 @@ SAFE_SLUG_RE = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 BLOCK_START_RE = re.compile(r"^(?:```|#{1,6}\s|-{3,}$|\*{3,}$|>|[-*]\s+|\d+\.\s+|!\[[^\]]*\]\([^)]+\)$)")
 
 DEFAULT_CHANNEL = {
-    "title": "しゃしん | shashin — Journal",
+    "title": "しゃしん (shashin) by alex",
     "site_url": "https://example.com/",
     "description": "Photography journal and updates.",
     "language": "en-us",

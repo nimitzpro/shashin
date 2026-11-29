@@ -1,4 +1,4 @@
-# しゃしん | shashin
+# しゃしん (shashin) by alex
 
 A zero-build photography portfolio and Markdown journal written with modern HTML5, CSS, and native ES Modules (`<script type="module">`)—no `npm` and no build step.
 
