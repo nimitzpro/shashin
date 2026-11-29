@@ -21,7 +21,8 @@
     "location": "Ferry Walk, Cork",
     "tags": [
       "Nature"
-    ]
+    ],
+    "star": "gold"
   },
   {
     "file": "DSCF4917.jpeg",
@@ -458,10 +459,22 @@
     ]
   },
   {
-    "file": "EDIT-3863.jpeg"
+    "file": "EDIT-3863.jpeg",
+    "location": "University College Cork",
+    "tags": [
+      "UCC",
+      "Portrait"
+    ],
+    "star": "silver"
   },
   {
-    "file": "EDIT-3858.jpeg"
+    "file": "EDIT-3858.jpeg",
+    "location": "University College Cork",
+    "tags": [
+      "UCC",
+      "Portrait"
+    ],
+    "star": "silver"
   },
   {
     "file": "DSCF3788.jpeg",
@@ -548,7 +561,8 @@
     "location": "Mardyke Walk, Cork",
     "tags": [
       "Street"
-    ]
+    ],
+    "star": "silver"
   },
   {
     "file": "DSCF3735.jpeg",
@@ -600,6 +614,9 @@
   {
     "file": "EDIT-3699.jpeg",
     "location": "Carrigrohane Road, Cork",
+    "tags": [
+      "Nature"
+    ],
     "star": "gold"
   },
   {
