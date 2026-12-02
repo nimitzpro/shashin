@@ -1,10 +1,68 @@
 [
   {
-    "file": "DSCF4926.jpeg",
-    "location": "Grand Parade, Cork",
+    "file": "EDIT-4955.jpeg",
+    "tags": [
+      "Architecture"
+    ]
+  },
+  {
+    "file": "DSCF4950.jpeg",
+    "tags": [
+      "Landscape",
+      "Street"
+    ],
+    "star": "silver"
+  },
+  {
+    "file": "DSCF4947.jpeg",
+    "tags": [
+      "Nature",
+      "Street"
+    ]
+  },
+  {
+    "file": "EDIT-4945.jpg",
+    "tags": [
+      "Landscape",
+      "Street"
+    ],
+    "star": "silver"
+  },
+  {
+    "file": "DSCF4939.jpeg",
     "tags": [
       "Street",
       "Architecture"
+    ],
+    "star": "silver"
+  },
+  {
+    "file": "DSCF4934.jpeg",
+    "tags": [
+      "Architecture",
+      "Street"
+    ],
+    "star": "gold"
+  },
+  {
+    "file": "DSCF4933.jpeg",
+    "tags": [
+      "Nature"
+    ]
+  },
+  {
+    "file": "DSCF4932.jpeg",
+    "tags": [
+      "Nature",
+      "Landscape"
+    ]
+  },
+  {
+    "file": "DSCF4926.jpeg",
+    "location": "Grand Parade, Cork",
+    "tags": [
+      "Architecture",
+      "Street"
     ]
   },
   {
@@ -29,6 +87,7 @@
     "location": "Sunday's Well Road, Cork",
     "tags": [
       "Landscape",
+      "Architecture",
       "Nature"
     ]
   },
@@ -36,7 +95,8 @@
     "file": "DSCF4912.jpeg",
     "tags": [
       "Landscape",
-      "Architecture"
+      "Architecture",
+      "Nature"
     ]
   },
   {
@@ -44,7 +104,8 @@
     "location": "Cavanagh Bridge, Cork",
     "tags": [
       "UCC",
-      "Night"
+      "Night",
+      "Architecture"
     ]
   },
   {
@@ -80,8 +141,9 @@
     "file": "DSCF4869.jpeg",
     "location": "Oliver Plunkett Street, Cork",
     "tags": [
-      "Street",
-      "Night"
+      "Architecture",
+      "Night",
+      "Street"
     ],
     "star": "gold"
   },
@@ -91,7 +153,8 @@
     "tags": [
       "Street",
       "Night"
-    ]
+    ],
+    "star": "silver"
   },
   {
     "file": "EDIT-4859.jpeg",
@@ -107,13 +170,15 @@
     "tags": [
       "Street",
       "Night"
-    ]
+    ],
+    "star": "silver"
   },
   {
     "file": "DSCF4853.jpeg",
     "location": "Union Quay, Cork",
     "tags": [
       "Landscape",
+      "Architecture",
       "Night"
     ],
     "star": "gold"
@@ -129,7 +194,8 @@
   {
     "file": "DSCF4835.jpeg",
     "tags": [
-      "Portrait"
+      "Portrait",
+      "Night"
     ]
   },
   {
@@ -145,7 +211,8 @@
     "location": "Evergreen Street, Cork",
     "tags": [
       "Street",
-      "Night"
+      "Night",
+      "Architecture"
     ]
   },
   {
@@ -160,14 +227,15 @@
     "file": "DSCF4737.jpeg",
     "location": "Evergreen Street, Cork",
     "tags": [
-      "Portrait"
+      "Portrait",
+      "Night"
     ]
   },
   {
     "file": "DSCF4731.jpeg",
     "tags": [
       "Night",
-      "Street"
+      "Nature"
     ]
   },
   {
@@ -182,7 +250,8 @@
     "tags": [
       "Street",
       "Night"
-    ]
+    ],
+    "star": "silver"
   },
   {
     "file": "DSCF4700.jpeg",
@@ -222,14 +291,17 @@
   {
     "file": "DSCF4639.jpeg",
     "tags": [
+      "Night",
       "Nature",
-      "Night"
+      "Street"
     ]
   },
   {
     "file": "DSCF4638.jpeg",
     "tags": [
-      "Nature"
+      "Nature",
+      "Landscape",
+      "Architecture"
     ],
     "star": "gold"
   },
@@ -271,7 +343,7 @@
     "location": "Mardyke Walk, Cork",
     "tags": [
       "Portrait",
-      "UCC"
+      "Nature"
     ]
   },
   {
@@ -290,6 +362,7 @@
     "file": "DSCF4118.jpeg",
     "tags": [
       "Landscape",
+      "Nature",
       "Architecture"
     ],
     "star": "gold"
@@ -297,8 +370,7 @@
   {
     "file": "DSCF4116.jpeg",
     "tags": [
-      "Architecture",
-      "Street"
+      "Architecture"
     ]
   },
   {
@@ -312,46 +384,51 @@
     "file": "DSCF4094.jpeg",
     "tags": [
       "Landscape",
-      "Architecture"
+      "Architecture",
+      "Nature"
     ]
   },
   {
     "file": "DSCF4093.jpeg",
     "tags": [
       "Landscape",
-      "Architecture"
+      "Architecture",
+      "Nature"
     ]
   },
   {
     "file": "EDIT-4057.jpeg",
     "location": "Orchard Road, Cork",
     "tags": [
-      "Street",
-      "Night"
+      "Night",
+      "Street"
     ]
   },
   {
     "file": "EDIT-4050.jpeg",
     "location": "Orchard Road, Cork",
     "tags": [
-      "Street",
-      "Night"
+      "Night",
+      "Architecture",
+      "Street"
     ]
   },
   {
     "file": "DSCF4035.jpeg",
     "tags": [
       "UCC",
-      "Night"
+      "Night",
+      "Nature"
     ]
   },
   {
     "file": "DSCF4033.jpeg",
     "tags": [
-      "UCC",
       "Night",
-      "Nature"
-    ]
+      "Nature",
+      "UCC"
+    ],
+    "star": "silver"
   },
   {
     "file": "DSCF4018.jpeg",
@@ -366,21 +443,24 @@
     "location": "Mardyke Walk, Cork",
     "tags": [
       "Nature"
-    ]
+    ],
+    "star": "silver"
   },
   {
     "file": "DSCF3989.jpeg",
     "location": "Ferry Walk, Cork",
     "tags": [
       "Nature"
-    ]
+    ],
+    "star": "silver"
   },
   {
     "file": "DSCF3979.jpeg",
     "tags": [
       "UCC",
       "Architecture"
-    ]
+    ],
+    "star": "silver"
   },
   {
     "file": "DSCF3974.jpeg",
@@ -394,15 +474,18 @@
     "file": "DSCF3965.jpeg",
     "location": "South Terrace, Cork",
     "tags": [
+      "Architecture",
       "Landscape",
-      "Architecture"
+      "Street"
     ]
   },
   {
     "file": "DSCF3949.jpeg",
     "location": "White Street, Cork",
     "tags": [
-      "Nature"
+      "Nature",
+      "Street",
+      "Architecture"
     ]
   },
   {
@@ -410,7 +493,8 @@
     "location": "Donovans Road, Cork",
     "tags": [
       "Nature"
-    ]
+    ],
+    "star": "silver"
   },
   {
     "file": "DSCF3937.jpeg",
@@ -462,8 +546,8 @@
     "file": "EDIT-3863.jpeg",
     "location": "University College Cork",
     "tags": [
-      "UCC",
-      "Portrait"
+      "Portrait",
+      "UCC"
     ],
     "star": "silver"
   },
@@ -471,8 +555,8 @@
     "file": "EDIT-3858.jpeg",
     "location": "University College Cork",
     "tags": [
-      "UCC",
-      "Portrait"
+      "Portrait",
+      "UCC"
     ],
     "star": "silver"
   },
@@ -496,7 +580,6 @@
     "file": "DSCF3774.jpeg",
     "location": "Christ Church Lane, Cork",
     "tags": [
-      "UCC",
       "Nature"
     ]
   },
@@ -506,7 +589,8 @@
     "tags": [
       "UCC",
       "Nature"
-    ]
+    ],
+    "star": "silver"
   },
   {
     "file": "DSCF3771.jpeg",
@@ -519,16 +603,17 @@
     "file": "DSCF3766.jpeg",
     "location": "Christ Church Lane, Cork",
     "tags": [
+      "Portrait",
       "Street",
-      "Portrait"
+      "Nature"
     ]
   },
   {
     "file": "DSCF3764.jpeg",
     "location": "Christ Church Lane, Cork",
     "tags": [
-      "Street",
       "Portrait",
+      "Street",
       "Nature"
     ],
     "star": "gold"
@@ -537,8 +622,8 @@
     "file": "DSCF3763.jpeg",
     "location": "Christ Church Lane, Cork",
     "tags": [
-      "Street",
       "Portrait",
+      "Street",
       "Nature"
     ]
   },
@@ -575,8 +660,9 @@
     "file": "DSCF3721.jpeg",
     "location": "Sunday's Well Road, Cork",
     "tags": [
-      "Landscape",
-      "Architecture"
+      "Architecture",
+      "Nature",
+      "Landscape"
     ]
   },
   {
@@ -584,23 +670,24 @@
     "location": "Carrigrohane Road, Cork",
     "tags": [
       "Landscape",
-      "Architecture"
+      "Architecture",
+      "Nature"
     ]
   },
   {
     "file": "DSCF3714.jpeg",
     "location": "Carrigrohane Road, Cork",
     "tags": [
-      "Nature",
-      "Landscape"
+      "Nature"
     ]
   },
   {
     "file": "DSCF3712.jpeg",
     "location": "Carrigrohane Road, Cork",
     "tags": [
+      "Architecture",
       "Landscape",
-      "Architecture"
+      "Nature"
     ]
   },
   {
@@ -630,16 +717,15 @@
     "file": "DSCF3682.jpeg",
     "location": "Coachford Greenway, County Cork",
     "tags": [
-      "Landscape",
-      "Architecture"
+      "Architecture",
+      "Nature"
     ]
   },
   {
     "file": "DSCF3678.jpeg",
     "location": "Coachford Greenway, County Cork",
     "tags": [
-      "Nature",
-      "Landscape"
+      "Nature"
     ]
   },
   {
@@ -669,7 +755,8 @@
     "file": "DSCF3645.jpeg",
     "tags": [
       "Nature"
-    ]
+    ],
+    "star": "silver"
   },
   {
     "file": "DSCF3642.jpeg",
