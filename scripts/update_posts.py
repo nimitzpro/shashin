@@ -62,10 +62,11 @@ def _format_yaml_value(value: str) -> str:
         or value.startswith(("#", "-", "*", "'", '"', "[", "{", "&", "!", "|", ">", "%", "@"))
         or " #" in value
     )
-    if needs_quotes:
-        escaped = value.replace("\\", "\\\\").replace('"', '\\"')
-        return f'"{escaped}"'
-    return value
+    return f'"{escaped}"' if needs_quotes else value
+
+
+def _is_truthy_yaml(value: str) -> bool:
+    return value.strip().lower() in {"true", "yes", "1", "on"}
 
 
 def parse_markdown_post(post_path: Path) -> tuple[dict[str, str], str]:
@@ -245,6 +246,7 @@ def create_post(
     slug: str | None,
     post_date: str,
     summary: str | None,
+    draft: bool = False,
 ) -> Path:
     """Create a new starter Markdown post in `posts/` without overwriting existing files."""
     clean_title = title.strip()
@@ -277,6 +279,8 @@ def create_post(
     ]
     if summary and summary.strip():
         header_lines.append(f"summary: {_format_yaml_value(summary.strip())}")
+    if draft:
+        header_lines.append("draft: true")
     header_lines.append("---")
 
     content = "\n".join(header_lines) + f"\n\n{STARTER_BODY}\n"
@@ -295,15 +299,16 @@ def sync_posts(*, site_url: str | None = None, refresh_summaries: bool = False) 
                 existing_by_slug[str(raw["slug"])] = dict(raw)
 
     md_files = sorted(p for p in POSTS_DIR.glob("*.md") if p.is_file() and not p.name.startswith("."))
-    disk_slugs = {p.stem for p in md_files}
-    added = [slug for slug in sorted(disk_slugs) if slug not in existing_by_slug]
-    removed = [slug for slug in sorted(existing_by_slug) if slug not in disk_slugs]
 
     output: list[dict[str, object]] = []
+    drafts: list[str] = []
     for md_path in md_files:
         slug = md_path.stem
         existing = existing_by_slug.get(slug, {})
         frontmatter, body = parse_markdown_post(md_path)
+        if _is_truthy_yaml(frontmatter.get("draft", "")):
+            drafts.append(slug)
+            continue
 
         fm_title = frontmatter.get("title", "").strip()
         title = fm_title or str(existing.get("title") or "").strip() or extract_heading_title(body) or slug.replace("-", " ").title()
@@ -335,6 +340,9 @@ def sync_posts(*, site_url: str | None = None, refresh_summaries: bool = False) 
         output.append(_order_post_keys(entry))
 
     output.sort(key=lambda item: (str(item["date"]), str(item["slug"])), reverse=True)
+    published_slugs = {str(item["slug"]) for item in output}
+    added = [slug for slug in sorted(published_slugs) if slug not in existing_by_slug]
+    removed = [slug for slug in sorted(existing_by_slug) if slug not in published_slugs]
 
     DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
     DATA_PATH.write_text(json.dumps(output, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -344,7 +352,7 @@ def sync_posts(*, site_url: str | None = None, refresh_summaries: bool = False) 
 
     print(
         f"Synced {len(output)} posts -> {DATA_PATH.relative_to(ROOT_DIR)} & {FEED_PATH.relative_to(ROOT_DIR)} "
-        f"(added: {len(added)}, removed: {len(removed)})"
+        f"(added: {len(added)}, removed: {len(removed)}, drafts: {len(drafts)})"
     )
 
 
@@ -365,6 +373,11 @@ def main() -> None:
         help="Publication date (YYYY-MM-DD) for --new (defaults to today).",
     )
     parser.add_argument("--summary", help="Optional short summary for --new.")
+    parser.add_argument(
+        "--draft",
+        action="store_true",
+        help="Mark a --new post as draft: true so sync skips it until ready.",
+    )
     parser.add_argument("--site-url", help="Base URL for links generated in feed.xml.")
     parser.add_argument(
         "--refresh-summaries",
@@ -379,6 +392,7 @@ def main() -> None:
             slug=args.slug,
             post_date=args.date,
             summary=args.summary,
+            draft=args.draft,
         )
 
     sync_posts(site_url=args.site_url, refresh_summaries=args.refresh_summaries)
