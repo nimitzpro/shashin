@@ -73,7 +73,7 @@ export function createLightbox(dialogEl) {
   let pinchState = null;
   let pullState = null;
   let suppressNextClick = false;
-  let infoHidden = false;
+  let infoHidden = true;
 
   function clampOffsets(nextScale, nextTx, nextTy) {
     const baseW = ui.imgEl.offsetWidth;
@@ -175,10 +175,14 @@ export function createLightbox(dialogEl) {
     applyTransform({ animate: false });
   }
 
-  function toggleInfoPanel() {
-    infoHidden = !infoHidden;
+  function applyInfoState() {
     ui.shellEl.toggleAttribute('data-info-hidden', infoHidden);
     ui.infoToggleBtn.setAttribute('aria-pressed', String(!infoHidden));
+  }
+
+  function toggleInfoPanel() {
+    infoHidden = !infoHidden;
+    applyInfoState();
     requestAnimationFrame(reclamp);
   }
 
@@ -522,6 +526,7 @@ export function createLightbox(dialogEl) {
     resetPull({ animate: false });
   });
 
+  applyInfoState();
   applyTransform({ animate: false });
 
   return {

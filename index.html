@@ -61,7 +61,7 @@
     </section>
   </main>
   <dialog id="lightbox" class="lightbox" closedby="any" aria-labelledby="lightbox-title">
-    <div class="lightbox-shell">
+    <div class="lightbox-shell" data-info-hidden>
       <div class="lightbox-toolbar">
         <span class="lightbox-counter" data-counter></span>
         <div class="lightbox-actions">
@@ -70,7 +70,7 @@
             <button type="button" class="lightbox-btn lightbox-zoom-readout" data-zoom-reset
               aria-label="Reset zoom to 100%">100%</button>
             <button type="button" class="lightbox-btn" data-zoom-in aria-label="Zoom in">+</button>
-            <button type="button" class="lightbox-btn" data-info-toggle aria-pressed="true"
+            <button type="button" class="lightbox-btn" data-info-toggle aria-pressed="false"
               aria-label="Toggle photo details">Info</button>
           </div>
           <div class="lightbox-nav-controls">
